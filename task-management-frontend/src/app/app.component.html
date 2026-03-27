@@ -1,0 +1,26 @@
+<nav class="navbar navbar-expand-lg navbar-dark navbar-premium mb-5">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" routerLink="/">
+       <span class="bg-white text-primary rounded-circle d-inline-flex justify-content-center align-items-center me-2 shadow-sm" style="width: 36px; height: 36px; font-size: 18px;">🚀</span> TaskMaster
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item me-2">
+          <a class="nav-link fw-medium" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Tasks</a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn-light text-primary fw-bold shadow-sm rounded-pill px-4 py-2 ms-lg-3 mt-2 mt-lg-0 hover-lift" routerLink="/create">
+            + New Task
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container mb-5">
+  <router-outlet></router-outlet>
+</main>

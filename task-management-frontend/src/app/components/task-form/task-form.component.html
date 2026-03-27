@@ -1,0 +1,60 @@
+<div class="row justify-content-center" style="animation: fadeInUp 0.4s ease backwards;">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow-lg border-0 rounded-4 overflow-hidden mb-5">
+      <!-- Gradient Header -->
+      <div class="bg-primary text-white p-4" style="background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);">
+        <h3 class="mb-0 fw-bold d-flex align-items-center">
+          <span class="me-2 fs-4">{{ isEditMode ? '✏️' : '✨' }}</span>
+          {{ isEditMode ? 'Edit Task' : 'Create New Task' }}
+        </h3>
+        <p class="text-white-50 mb-0 mt-1 small">
+          {{ isEditMode ? 'Update your task details below.' : 'Add a new objective to your list.' }}
+        </p>
+      </div>
+      
+      <div class="card-body p-4 p-md-5">
+        
+        <div *ngIf="isLoading" class="text-center py-5">
+          <div class="spinner-border text-primary" style="width: 2.5rem; height: 2.5rem;" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+
+        <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading">
+          
+          <div class="mb-4">
+            <label for="title" class="form-label fw-bold text-dark">Task Title <span class="text-danger">*</span></label>
+            <input type="text" id="title" class="form-control form-control-lg px-3 py-2" formControlName="title" placeholder="e.g. Prepare presentation for Monday">
+            <div *ngIf="taskForm.get('title')?.invalid && (taskForm.get('title')?.dirty || taskForm.get('title')?.touched)" class="text-danger small mt-2 fw-medium">
+              <div *ngIf="taskForm.get('title')?.errors?.['required']"><i class="bi bi-exclamation-circle me-1"></i> Title is required.</div>
+              <div *ngIf="taskForm.get('title')?.errors?.['maxlength']"><i class="bi bi-exclamation-circle me-1"></i> Title cannot exceed 100 characters.</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="description" class="form-label fw-bold text-dark">Description</label>
+            <textarea id="description" class="form-control px-3 py-2" formControlName="description" rows="4" placeholder="Add more details, links, or notes..."></textarea>
+          </div>
+
+          <div class="mb-5 p-3 rounded-3 bg-light border" *ngIf="isEditMode">
+            <div class="form-check form-switch d-flex align-items-center">
+              <input class="form-check-input fs-4 me-3 mt-0" type="checkbox" id="isCompleted" formControlName="isCompleted" style="cursor: pointer;">
+              <label class="form-check-label fw-bold text-dark mb-0 mt-1" for="isCompleted" style="cursor: pointer;">
+                Mark as Completed
+              </label>
+            </div>
+          </div>
+
+          <div class="d-grid gap-3 d-md-flex justify-content-md-end pt-3 border-top border-light">
+            <a routerLink="/" class="btn btn-light fw-medium px-4 py-2 border text-secondary hover-lift bg-white">Cancel</a>
+            <button type="submit" class="btn btn-premium px-4 py-2 hover-lift" [disabled]="taskForm.invalid || isSubmitting">
+              <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              {{ isEditMode ? 'Save Changes' : 'Create Task' }}
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

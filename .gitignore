@@ -1,0 +1,20 @@
+# Node
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+yarn-error.log*
+
+# .NET Core
+bin/
+obj/
+*.user
+*.userosscache
+*.suo
+.vs/
+*.sqlite
+*.sqlite3
+
+# OS generated files
+.DS_Store
+Thumbs.db
